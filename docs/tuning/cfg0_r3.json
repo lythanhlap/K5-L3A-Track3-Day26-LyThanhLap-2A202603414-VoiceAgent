@@ -1,0 +1,98 @@
+{
+  "config": {
+    "agent": "Trợ lý FitLife (vi)",
+    "llm": "openai:gpt-4.1-mini",
+    "llm params": "temperature=0.3, max_tokens=300",
+    "stt": "openai:gpt-4o-transcribe",
+    "tts": "openai:gpt-realtime-2.1-mini voice=marin speed=1.0",
+    "vad": "stop_secs=0.2, confidence=0.7",
+    "interruptions": "True"
+  },
+  "avg_latency_s": 4.69,
+  "cut_offs": 0,
+  "results": [
+    {
+      "question": "Mấy giờ… phòng gym mở cửa?",
+      "expect": "Giờ mở cửa phòng tập FitLife?",
+      "latency_s": 4.67,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "Maiza. 放啲唔呀嗰"
+        },
+        {
+          "assistant": "Bạn vui lòng nói lại hoặc hỏi bằng tiếng Việt để mình hỗ trợ bạn nhé.",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "Giá thuê PT… một buổi?",
+      "expect": "Thuê huấn luyện viên cá nhân PT giá bao nhiêu?",
+      "latency_s": 2.36,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "Za twi. Bete Một buổi."
+        },
+        {
+          "assistant": "Bạn có thể nói rõ hơn bạn muốn hỏi về buổi tập hay dịch vụ nào không? Mình sẽ giúp bạn ngay.",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "Lớp yoga… học mấy giờ?",
+      "expect": "Lịch lớp nhóm yoga zumba như thế nào?",
+      "latency_s": 5.43,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "Lob Yoga. 合咩嘢"
+        },
+        {
+          "tool_query": "Lớp Yoga",
+          "found": true
+        },
+        {
+          "assistant": "",
+          "interrupted": false
+        },
+        {
+          "assistant": "Lớp Yoga có vào lúc 6 giờ sáng và 6 giờ tối các ngày thứ Hai, thứ Tư, thứ Sáu. Bạn cần đặt chỗ trước trên ứng dụng FitLife ít nhất hai tiếng nhé.",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "Mình quên mang… thẻ hội viên rồi.",
+      "expect": "Quên thẻ hội viên thì vào tập thế nào?",
+      "latency_s": 4.36,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "ມິງເຄື່ອນມາງ. Thề hội viên rồi."
+        },
+        {
+          "assistant": "Chào mừng bạn đã trở thành hội viên! Bạn cần hỗ trợ gì thêm không?",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "Giá vàng… hôm nay bao nhiêu?",
+      "expect": null,
+      "latency_s": 6.63,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": ""
+        },
+        {
+          "assistant": "Bạn vui lòng nói lại giúp mình bạn nhé? Bạn cần hỗ trợ gì thêm sau khi đã là hội viên?",
+          "interrupted": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "config": {
+    "agent": "Trợ lý FitLife (vi)",
+    "llm": "openai:gpt-4.1-mini",
+    "llm params": "temperature=0.3, max_tokens=300",
+    "stt": "openai:gpt-4o-transcribe",
+    "tts": "openai:gpt-realtime-2.1-mini voice=marin speed=1.0",
+    "vad": "stop_secs=0.6, confidence=0.7",
+    "interruptions": "True"
+  },
+  "avg_latency_s": 5.2,
+  "cut_offs": 0,
+  "results": [
+    {
+      "question": "Mấy giờ… phòng gym mở cửa?",
+      "expect": "Giờ mở cửa phòng tập FitLife?",
+      "latency_s": 5.12,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "每咋放金麼個。"
+        },
+        {
+          "assistant": "Bạn vui lòng nói rõ hơn hoặc hỏi lại bằng tiếng Việt để mình hỗ trợ nhé.",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "Giá thuê PT… một buổi?",
+      "expect": "Thuê huấn luyện viên cá nhân PT giá bao nhiêu?",
+      "latency_s": 3.86,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "Giá thuê bịtê một buổi."
+        },
+        {
+          "tool_query": "giá thuê bịtê một buổi",
+          "found": true
+        },
+        {
+          "assistant": "",
+          "interrupted": false
+        },
+        {
+          "assistant": "Giá thuê huấn luyện viên cá nhân một buổi 60 phút là 300 nghìn đồng. Nếu bạn mua gói 10 buổi sẽ có giá 2 triệu 700 nghìn đồng. Bạn cần mình tư vấn thêm không?",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "Lớp yoga… học mấy giờ?",
+      "expect": "Lịch lớp nhóm yoga zumba như thế nào?",
+      "latency_s": 7.2,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": ""
+        },
+        {
+          "assistant": "Bạn có thể nói lại câu vừa rồi được không? Bạn cần mình tư vấn thêm về giá thuê huấn luyện viên cá nhân hay dịch vụ khác?",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "Mình quên mang… thẻ hội viên rồi.",
+      "expect": "Quên thẻ hội viên thì vào tập thế nào?",
+      "latency_s": null,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": ""
+        }
+      ]
+    },
+    {
+      "question": "Giá vàng… hôm nay bao nhiêu?",
+      "expect": null,
+      "latency_s": 4.6,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "Dạ vâng, hôm nay bao nhiêu?"
+        },
+        {
+          "tool_query": "giá thuê huấn luyện viên cá nhân hôm nay",
+          "found": true
+        },
+        {
+          "assistant": "",
+          "interrupted": false
+        },
+        {
+          "assistant": "Hôm nay giá thuê huấn luyện viên cá nhân vẫn là 300 nghìn đồng cho một buổi 60 phút. Bạn muốn đặt lịch tập không?",
+          "interrupted": false
+        }
+      ]
+    }
+  ]
+}

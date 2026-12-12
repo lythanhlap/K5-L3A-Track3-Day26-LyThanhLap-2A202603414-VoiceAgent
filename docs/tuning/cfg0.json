@@ -1,0 +1,113 @@
+{
+  "config": {
+    "agent": "Trợ lý FitLife (vi)",
+    "llm": "openai:gpt-4.1-mini",
+    "llm params": "temperature=0.3, max_tokens=300",
+    "stt": "openai:gpt-4o-transcribe",
+    "tts": "openai:gpt-realtime-2.1-mini voice=marin speed=1.0",
+    "vad": "stop_secs=0.2, confidence=0.7",
+    "interruptions": "True"
+  },
+  "avg_latency_s": 4.36,
+  "cut_offs": 1,
+  "results": [
+    {
+      "question": "Mấy giờ… phòng gym mở cửa?",
+      "expect": "Giờ mở cửa phòng tập FitLife?",
+      "latency_s": 5.14,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "Meiza。 放金麼個。"
+        },
+        {
+          "assistant": "Bạn vui lòng nói lại hoặc hỏi bằng tiếng Việt nhé, mình chưa hiểu câu hỏi của bạn.",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "Giá thuê PT… một buổi?",
+      "expect": "Thuê huấn luyện viên cá nhân PT giá bao nhiêu?",
+      "latency_s": 2.27,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "Saetwy. vite Một buổi."
+        },
+        {
+          "assistant": "Bạn muốn hỏi về lịch tập hoặc gói tập một buổi phải không? Bạn có thể nói rõ hơn giúp mình nhé!",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "Lớp yoga… học mấy giờ?",
+      "expect": "Lịch lớp nhóm yoga zumba như thế nào?",
+      "latency_s": 5.69,
+      "cut_off": true,
+      "turns": [
+        {
+          "user": "Lớp yoga"
+        },
+        {
+          "assistant": "",
+          "interrupted": false
+        },
+        {
+          "user": "Học mấy giờ?"
+        },
+        {
+          "tool_query": "lịch học lớp yoga",
+          "found": true
+        },
+        {
+          "assistant": "",
+          "interrupted": false
+        },
+        {
+          "assistant": "Lớp yoga có vào lúc 6 giờ sáng và 6 giờ tối các ngày thứ Hai, thứ Tư, thứ Sáu. Bạn cần đặt chỗ trước trên ứng dụng FitLife nhé.",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "Mình quên mang… thẻ hội viên rồi.",
+      "expect": "Quên thẻ hội viên thì vào tập thế nào?",
+      "latency_s": 4.67,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "ມີງເຄື່ອນມາງ. Thề hội viên rồi."
+        },
+        {
+          "assistant": "Bạn đã là hội viên rồi thì có thể đăng ký lớp yoga và các lớp khác miễn phí trên ứng dụng FitLife. Bạn cần đặt chỗ trước để giữ chỗ nhé.",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "Giá vàng… hôm nay bao nhiêu?",
+      "expect": null,
+      "latency_s": 4.05,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "Giá vàng. Hômnay. Bàu niêu"
+        },
+        {
+          "tool_query": "giá vàng hôm nay",
+          "found": false
+        },
+        {
+          "assistant": "",
+          "interrupted": false
+        },
+        {
+          "assistant": "Xin lỗi, mình chưa có thông tin về giá vàng hôm nay trong tài liệu. Bạn có thể hỏi về các dịch vụ phòng tập hoặc lớp học nhé.",
+          "interrupted": false
+        }
+      ]
+    }
+  ]
+}

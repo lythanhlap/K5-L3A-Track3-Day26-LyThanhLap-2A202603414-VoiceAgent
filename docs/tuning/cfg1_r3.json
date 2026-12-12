@@ -1,0 +1,114 @@
+{
+  "config": {
+    "agent": "Trợ lý FitLife (vi)",
+    "llm": "openai:gpt-4.1-mini",
+    "llm params": "temperature=0.3, max_tokens=300",
+    "stt": "openai:gpt-4o-transcribe",
+    "tts": "openai:gpt-realtime-2.1-mini voice=marin speed=1.0",
+    "vad": "stop_secs=0.6, confidence=0.7",
+    "interruptions": "True"
+  },
+  "avg_latency_s": 4.9,
+  "cut_offs": 0,
+  "results": [
+    {
+      "question": "Mấy giờ… phòng gym mở cửa?",
+      "expect": "Giờ mở cửa phòng tập FitLife?",
+      "latency_s": 5.09,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "梅仔，放尖唔噶。"
+        },
+        {
+          "assistant": "Bạn có thể nói rõ hơn hoặc hỏi lại giúp mình được không? Mình chưa hiểu ý bạn lắm.",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "Giá thuê PT… một buổi?",
+      "expect": "Thuê huấn luyện viên cá nhân PT giá bao nhiêu?",
+      "latency_s": 5.57,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "Giá thuê bịtẹ một buổi."
+        },
+        {
+          "tool_query": "giá thuê bít tết một buổi",
+          "found": true
+        },
+        {
+          "assistant": "",
+          "interrupted": false
+        },
+        {
+          "assistant": "Giá thuê huấn luyện viên cá nhân một buổi 60 phút là 300 nghìn đồng. Bạn cần mình hỗ trợ đặt lịch không?",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "Lớp yoga… học mấy giờ?",
+      "expect": "Lịch lớp nhóm yoga zumba như thế nào?",
+      "latency_s": 6.46,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "Lớp yoga học mấy giờ?"
+        },
+        {
+          "tool_query": "lịch học lớp yoga",
+          "found": true
+        },
+        {
+          "assistant": "",
+          "interrupted": false
+        },
+        {
+          "assistant": "Lớp yoga có vào lúc 6 giờ sáng và 6 giờ tối các ngày thứ Hai, thứ Tư, thứ Sáu. Bạn muốn mình giúp đặt chỗ không?",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "Mình quên mang… thẻ hội viên rồi.",
+      "expect": "Quên thẻ hội viên thì vào tập thế nào?",
+      "latency_s": 3.28,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "Mình quên mang thẻ hội viên rồi."
+        },
+        {
+          "assistant": "Bạn cứ yên tâm, khi quên thẻ hội viên bạn chỉ cần cung cấp thông tin cá nhân để nhân viên hỗ trợ nhé. Bạn cần mình hướng dẫn chi tiết không?",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "Giá vàng… hôm nay bao nhiêu?",
+      "expect": null,
+      "latency_s": 4.1,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "Dạ vâng. Hôm nay bao nhiêu?"
+        },
+        {
+          "tool_query": "giá vé ngày hôm nay",
+          "found": false
+        },
+        {
+          "assistant": "",
+          "interrupted": false
+        },
+        {
+          "assistant": "Xin lỗi, mình chưa có thông tin giá vé ngày hôm nay trong tài liệu. Bạn muốn hỏi thông tin khác không?",
+          "interrupted": false
+        }
+      ]
+    }
+  ]
+}
