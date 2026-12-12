@@ -110,10 +110,13 @@ LLM 0,7–1,4 s **× 2 lần** (lần 1 chọn tool, lần 2 sinh câu trả l�
 
 ## 6. Reproducibility
 
-- Python 3.13.5, `pipecat-ai` 1.18.0, `openai` 3.67.0, Windows 11, trình duyệt TODO (Chrome/Edge), tai nghe: TODO (có/không).
+- Python 3.13.5, `pipecat-ai` 1.18.0, `openai` 3.67.0, Windows 11, trình duyệt Google Chrome (trình duyệt mặc định của máy). Âm thanh: máy có kết nối tai nghe Bluetooth
+  thinkplus LP5 và mic tích hợp Realtek; transcript không ghi trình duyệt đã dùng mic nào. Mic Bluetooth ở chế độ
+  Hands-Free chỉ thu âm băng hẹp, có thể là một nguyên nhân khiến STT nhận sai khi hỏi bằng giọng thật.
 - Model: STT `gpt-4o-transcribe`, LLM `gpt-4.1-mini`, TTS `gpt-realtime-2.1-mini`.
 - Lệnh: `python -m pip install -e ".[dev]"`, `voice-agent check --online`, `voice-agent run`,
   mở `http://localhost:7860/client`.
 - Đo tuning: `$env:VAD_STOP_SECS="0.6"; $env:LLM_MAX_TOKENS="150"; python scripts/measure_latency.py cfg3`
   (cần `OPENAI_API_KEY`, tốn ít credit). Đo ngày 12/12/2026.
-- Mạng khi đo latency: TODO (ví dụ Wi-Fi nhà, Hà Nội).
+- Mạng khi đo latency: Wi-Fi (card MediaTek Wi-Fi 6 MT7921, liên kết 1,2 Gbps); server chạy local,
+  STT/LLM/TTS gọi API OpenAI qua Internet.
