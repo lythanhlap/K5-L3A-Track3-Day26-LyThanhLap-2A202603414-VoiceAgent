@@ -11,6 +11,8 @@ cắt lời  = bot bắt đầu phát âm thanh trước khi câu hỏi được
 
 Cấu hình lấy từ .env; ghi đè bằng biến môi trường, ví dụ:
     $env:VAD_STOP_SECS="0.6"; python scripts/measure_latency.py cfg1
+    python scripts/measure_latency.py eval_final --eval      # đủ câu trong eval/questions.json
+    python scripts/measure_latency.py bargein --bargein      # nói chen + im lặng 12 s
 Kết quả: docs/tuning/<tên>.json (âm thanh câu hỏi cache ở logs/tts-cache, không commit)
 """
 
@@ -103,7 +105,20 @@ class Probe(FrameProcessor):
         await self.push_frame(frame, direction)
 
 
-async def main(name: str) -> None:
+def load_eval_questions() -> list[tuple[str, str, str | None]]:
+    """Câu trong eval/questions.json; câu viết không dấu được đọc bằng bản có dấu."""
+    cases = json.loads((ROOT / "eval" / "questions.json").read_text(encoding="utf-8"))
+    return [(SPOKEN.get(c["question"], c["question"]), "", c["expect"]) for c in cases]
+
+
+# Câu eval viết không dấu để thử retrieval; khi NÓI thì người dùng nói có dấu.
+SPOKEN = {
+    "tet co mo cua khong": "tết có mở cửa không",
+    "lop yoga hoc may gio": "lớp yoga học mấy giờ",
+}
+
+
+async def main(name: str, mode: str = "tuning") -> None:
     logger.remove()
     logger.add(sys.stderr, level="WARNING")
     cfg = load_config()
@@ -112,10 +127,13 @@ async def main(name: str) -> None:
     client = AsyncOpenAI(api_key=cfg.api_key("openai"))
 
     silence = lambda secs: np.zeros(int(SR * secs), dtype=np.int16)  # noqa: E731
+    questions = load_eval_questions() if mode == "eval" else QUESTIONS
     audios = []
-    for first, second, _ in QUESTIONS:
-        a, b = trim(await synth(client, first)), trim(await synth(client, second))
-        speech = np.concatenate([a, silence(PAUSE_SECS), b])
+    for first, second, _ in questions:
+        speech = trim(await synth(client, first))
+        if second:
+            b = trim(await synth(client, second))
+            speech = np.concatenate([speech, silence(PAUSE_SECS), b])
         audios.append(np.concatenate([silence(0.3), speech]))
 
     state = {"first_audio": None, "assistant_done": asyncio.Event()}
@@ -168,9 +186,52 @@ async def main(name: str) -> None:
 
     results = []
 
+    async def bargein() -> None:
+        """Hỏi một câu có câu trả lời dài, nói chen khi bot đang nói, rồi im lặng 12 s."""
+        first = trim(await synth(client, "Giá các gói tập hội viên bao nhiêu tiền?"))
+        second = trim(await synth(client, "Thôi, cho mình hỏi giờ mở cửa."))
+        state["first_audio"], start_idx = None, len(turn_log)
+        speech_end = await push(np.concatenate([silence(0.3), first]), time.perf_counter())
+        t = time.perf_counter()
+        while state["first_audio"] is None and time.perf_counter() - t < 20:
+            await push(silence(0.1), time.perf_counter())
+        bot_start = state["first_audio"]
+        await push(silence(1.0), time.perf_counter())  # để bot nói được khoảng 1 giây
+        state["first_audio"] = None
+        state["assistant_done"].clear()
+        t_barge = time.perf_counter()
+        barge_end = await push(second, t_barge)
+        t = time.perf_counter()
+        while time.perf_counter() - t < 25:
+            await push(silence(0.2), time.perf_counter())
+            if state["first_audio"] is not None and state["assistant_done"].is_set():
+                break
+        await push(silence(1.0), time.perf_counter())
+        silence_idx = len(turn_log)
+        await push(silence(12.0), time.perf_counter())  # người dùng im lặng lâu
+        results.append(
+            {
+                "question": "barge-in: hỏi giá gói tập, nói chen 'Thôi, cho mình hỏi giờ mở cửa.'",
+                "expect": None,
+                "first_latency_s": round(bot_start - speech_end, 2) if bot_start else None,
+                "barge_in_after_bot_start_s": round(t_barge - bot_start, 2) if bot_start else None,
+                "latency_s": (
+                    round(state["first_audio"] - barge_end, 2) if state["first_audio"] else None
+                ),
+                "cut_off": False,
+                "turns": turn_log[start_idx:silence_idx],
+                "turns_during_12s_silence": turn_log[silence_idx:],
+            }
+        )
+        print(f"[{name}] barge-in xong; lượt trong lúc im lặng 12 s: {turn_log[silence_idx:]}")
+
     async def feeder():
         await asyncio.sleep(2.0)  # chờ pipeline + websocket TTS sẵn sàng
-        for (first, second, expect), audio in zip(QUESTIONS, audios, strict=True):
+        if mode == "bargein":
+            await bargein()
+            await worker.queue_frame(EndFrame())
+            return
+        for (first, second, expect), audio in zip(questions, audios, strict=True):
             state["first_audio"], start_idx = None, len(turn_log)
             state["assistant_done"].clear()
             t0 = time.perf_counter()
@@ -195,7 +256,7 @@ async def main(name: str) -> None:
             cut = cut or sum("user" in t for t in turns) > 1
             results.append(
                 {
-                    "question": f"{first}… {second}",
+                    "question": f"{first}… {second}" if second else first,
                     "expect": expect,
                     "latency_s": round(latency, 2) if latency is not None else None,
                     "cut_off": cut,
@@ -203,7 +264,7 @@ async def main(name: str) -> None:
                 }
             )
             lat = f"{latency:.2f}s" if latency is not None else "—"
-            print(f"[{name}] {first}… {second} | latency={lat} | cắt lời={cut}", flush=True)
+            print(f"[{name}] {first} {second} | latency={lat} | cắt lời={cut}", flush=True)
         await worker.queue_frame(EndFrame())
 
     runner = WorkerRunner(handle_sigint=False)
@@ -212,9 +273,7 @@ async def main(name: str) -> None:
 
     lats = [r["latency_s"] for r in results if r["latency_s"] is not None]
     summary = {
-        "config": {
-            k: v for k, v in cfg.summary().items() if "KEY" not in k and k != "knowledge"
-        },
+        "config": {k: v for k, v in cfg.summary().items() if "KEY" not in k and k != "knowledge"},
         "avg_latency_s": round(sum(lats) / len(lats), 2) if lats else None,
         "cut_offs": sum(r["cut_off"] for r in results),
         "results": results,
@@ -222,9 +281,14 @@ async def main(name: str) -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     out = OUT_DIR / f"{name}.json"
     out.write_text(json.dumps(summary, ensure_ascii=False, indent=2, default=str), "utf-8")
-    print(f"[{name}] latency TB={summary['avg_latency_s']}s | cắt lời={summary['cut_offs']}/5")
+    print(
+        f"[{name}] latency TB={summary['avg_latency_s']}s | "
+        f"cắt lời={summary['cut_offs']}/{len(results)}"
+    )
     print(f"[{name}] → {out}")
 
 
 if __name__ == "__main__":
-    asyncio.run(main(sys.argv[1] if len(sys.argv) > 1 else "run"))
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    flags = [a[2:] for a in sys.argv[1:] if a.startswith("--")]
+    asyncio.run(main(args[0] if args else "run", flags[0] if flags else "tuning"))

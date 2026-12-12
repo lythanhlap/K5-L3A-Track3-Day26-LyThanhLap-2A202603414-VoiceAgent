@@ -2,9 +2,9 @@
 
 ## Người nộp
 
-- Họ tên và MSSV (hoặc tên nhóm):
-- Lớp (L3A / L3B):
-- Domain đã chọn:
+- Họ tên và MSSV (hoặc tên nhóm): Lý Thanh Lập — 2A202603414
+- Lớp (L3A / L3B): L3A
+- Domain đã chọn: FAQ hội viên phòng tập FitLife (dữ liệu giả định)
 
 ## Video demo
 
@@ -17,6 +17,5 @@ Link video: <dán link Google Drive vào đây>
 
 | Công cụ | Dùng cho phần nào |
 | --- | --- |
-| | |
-
-Không dùng AI thì ghi "Không sử dụng".
+| Claude (Claude Code) | Gợi ý domain; soạn `knowledge/faq.md`, `eval/questions.json`; viết `scripts/measure_latency.py`; chạy script đo (gọi API OpenAI thật) và đọc log/transcript để điền `ARCHITECTURE.md`, `docs/EVALUATION.md` |
+| — | Mọi số liệu đều đo thật: bằng giọng của tôi qua trình duyệt (log `voice-agent run`) và bằng giọng tổng hợp chạy qua pipeline của bot (`docs/tuning/*.json`); không có số nào do AI tự đặt ra. Video demo do tôi tự quay |

@@ -104,9 +104,9 @@ LLM 0,7–1,4 s **× 2 lần** (lần 1 chọn tool, lần 2 sinh câu trả l�
 | --- | --- | --- |
 | Câu hỏi ngoài tài liệu | Từ chối lịch sự, gợi ý chủ đề khác | Có — "giá vàng hôm nay": `found=false`, bot nói "chưa có thông tin này trong tài liệu" và gợi ý hỏi về phòng tập (mục 4) |
 | STT nghe sai / câu mơ hồ | Hỏi lại một câu ngắn | Có — khi STT ra chữ nước ngoài, bot hỏi "Bạn vui lòng nói rõ hơn…", không bịa (mục 4) |
-| Người dùng ngắt lời | Bot dừng phát ngay (`ALLOW_INTERRUPTIONS=true`), nghe câu mới và trả lời câu mới | TODO |
-| Provider lỗi 401/429/timeout | `voice-agent check --online` báo lỗi key trước khi chạy; khi chạy, lỗi hiện trong log terminal, người dùng kết nối lại | TODO |
-| Người dùng im lặng lâu | Bot giữ im lặng chờ, không tự nói (chưa làm bài nâng cao D) | TODO |
+| Người dùng ngắt lời | Bot dừng phát ngay (`ALLOW_INTERRUPTIONS=true`), nghe câu mới và trả lời câu mới | Có — phiên giọng thật `aaa0f529`: khi mic có tiếng lúc bot đang nói, bot dừng, transcript ghi `"interrupted": true`; ngắt lời chủ động được quay trong video demo (`report/README.md`). Script không kiểm tra được vì không có loa phát thời gian thực |
+| Provider lỗi 401/429/timeout | `voice-agent check --online` báo lỗi key trước khi chạy; khi chạy, lỗi hiện trong log terminal, người dùng kết nối lại | Có — key sai: `check --online` in "key bị từ chối (HTTP 401)", exit code 1. Khi STT trả rỗng/timeout giữa phiên (1 lượt đo tuning), bot chờ rồi hỏi lại, không treo phiên. 429 chưa gặp |
+| Người dùng im lặng lâu | Bot giữ im lặng chờ, không tự nói (chưa làm bài nâng cao D) | Có — `scripts/measure_latency.py bargein --bargein` đẩy 12 s im lặng sau câu trả lời: không có lượt mới nào (`docs/tuning/bargein.json`) |
 
 ## 6. Reproducibility
 

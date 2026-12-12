@@ -1,0 +1,56 @@
+{
+  "config": {
+    "agent": "Trợ lý FitLife (vi)",
+    "llm": "openai:gpt-4.1-mini",
+    "llm params": "temperature=0.3, max_tokens=150",
+    "stt": "openai:gpt-4o-transcribe",
+    "tts": "openai:gpt-realtime-2.1-mini voice=marin speed=1.0",
+    "vad": "stop_secs=0.6, confidence=0.7",
+    "interruptions": "True"
+  },
+  "avg_latency_s": 6.18,
+  "cut_offs": 0,
+  "results": [
+    {
+      "question": "barge-in: hỏi giá gói tập, nói chen 'Thôi, cho mình hỏi giờ mở cửa.'",
+      "expect": null,
+      "first_latency_s": 5.73,
+      "barge_in_after_bot_start_s": 1.08,
+      "latency_s": 6.18,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "Giá các gói tập hội viên bao nhiêu tiền?"
+        },
+        {
+          "tool_query": "giá các gói tập hội viên",
+          "found": true
+        },
+        {
+          "assistant": "",
+          "interrupted": false
+        },
+        {
+          "assistant": "Gói tập một tháng giá 500 nghìn đồng, gói ba tháng 1 triệu 350 nghìn đồng, và gói mười hai tháng 4 triệu 800 nghìn đồng. Bạn muốn đăng ký gói nào ạ?",
+          "interrupted": false
+        },
+        {
+          "user": "Thôi, cho mình hỏi giờ mở cửa."
+        },
+        {
+          "tool_query": "giờ mở cửa phòng tập",
+          "found": true
+        },
+        {
+          "assistant": "",
+          "interrupted": false
+        },
+        {
+          "assistant": "Phòng tập mở cửa từ 5 giờ 30 sáng đến 10 giờ tối từ thứ Hai đến thứ Bảy, và từ 7 giờ sáng đến 8 giờ tối vào Chủ nhật. Bạn cần hỗ trợ gì thêm không?",
+          "interrupted": false
+        }
+      ],
+      "turns_during_12s_silence": []
+    }
+  ]
+}

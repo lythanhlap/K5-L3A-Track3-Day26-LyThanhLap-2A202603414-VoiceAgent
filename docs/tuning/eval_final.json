@@ -1,0 +1,465 @@
+{
+  "config": {
+    "agent": "Trợ lý FitLife (vi)",
+    "llm": "openai:gpt-4.1-mini",
+    "llm params": "temperature=0.3, max_tokens=150",
+    "stt": "openai:gpt-4o-transcribe",
+    "tts": "openai:gpt-realtime-2.1-mini voice=marin speed=1.0",
+    "vad": "stop_secs=0.6, confidence=0.7",
+    "interruptions": "True"
+  },
+  "avg_latency_s": 4.44,
+  "cut_offs": 0,
+  "results": [
+    {
+      "question": "mấy giờ phòng gym mở cửa",
+      "expect": "Giờ mở cửa phòng tập FitLife?",
+      "latency_s": 5.15,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "梅仔防若毋？"
+        },
+        {
+          "tool_query": "梅仔防若",
+          "found": false
+        },
+        {
+          "assistant": "",
+          "interrupted": false
+        },
+        {
+          "assistant": "Xin lỗi, mình chưa có thông tin này trong tài liệu. Bạn có thể hỏi về chủ đề khác trong phòng tập nhé.",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "tết có mở cửa không",
+      "expect": "Phòng tập có mở cửa ngày lễ Tết không?",
+      "latency_s": 6.46,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "Tết có mở cửa không?"
+        },
+        {
+          "tool_query": "phòng tập mở cửa Tết không",
+          "found": true
+        },
+        {
+          "assistant": "",
+          "interrupted": false
+        },
+        {
+          "assistant": "Phòng tập mở cửa ngày lễ từ 8 giờ sáng đến 5 giờ chiều, nhưng ba ngày mùng Một đến mùng Ba Tết Nguyên đán thì đóng cửa bạn nhé.",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "tập một tháng hết bao nhiêu tiền",
+      "expect": "Giá gói tập hội viên bao nhiêu tiền?",
+      "latency_s": 4.27,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "ຕັບຫມົດທາງເຮັດບາວຍິວທຽນ?"
+        },
+        {
+          "assistant": "Bạn vui lòng hỏi lại bằng tiếng Việt hoặc tiếng Anh để mình hỗ trợ tốt hơn nhé.",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "muốn đăng ký hội viên thì mang theo gì",
+      "expect": "Đăng ký làm hội viên cần giấy tờ gì?",
+      "latency_s": 5.33,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "Muốn đăng ký hội viên thì mang theo gì?"
+        },
+        {
+          "tool_query": "đăng ký hội viên cần mang theo gì",
+          "found": true
+        },
+        {
+          "assistant": "",
+          "interrupted": false
+        },
+        {
+          "assistant": "Bạn mang căn cước công dân đến quầy lễ tân, chụp ảnh nhận diện và thanh toán gói tập là được đăng ký hội viên nhé. Thẻ hội viên sẽ được kích hoạt ngay trong ngày.",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "cho mình tập thử một buổi được không",
+      "expect": "Có được tập thử miễn phí không?",
+      "latency_s": 4.23,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "Cho mình tập thử một buổi được không?"
+        },
+        {
+          "tool_query": "tập thử một buổi",
+          "found": true
+        },
+        {
+          "assistant": "",
+          "interrupted": false
+        },
+        {
+          "assistant": "Bạn được tập thử miễn phí một buổi, chỉ cần đăng ký trước tại quầy lễ tân hoặc gọi hotline nhé.",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "em là sinh viên có ưu đãi gì không",
+      "expect": "Sinh viên có được giảm giá không?",
+      "latency_s": 4.22,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "Em là sinh viên, có ưu đãi gì không?"
+        },
+        {
+          "tool_query": "ưu đãi cho sinh viên",
+          "found": true
+        },
+        {
+          "assistant": "",
+          "interrupted": false
+        },
+        {
+          "assistant": "Sinh viên có thẻ sinh viên còn hạn sẽ được giảm 20% cho gói ba tháng và gói mười hai tháng nhé.",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "giá thuê PT một buổi",
+      "expect": "Thuê huấn luyện viên cá nhân PT giá bao nhiêu?",
+      "latency_s": 4.79,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "Giá thuê bê tê một buổi."
+        },
+        {
+          "tool_query": "giá thuê bê tê một buổi",
+          "found": true
+        },
+        {
+          "assistant": "",
+          "interrupted": false
+        },
+        {
+          "assistant": "Giá thuê huấn luyện viên cá nhân một buổi 60 phút là 300 nghìn đồng bạn nhé.",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "lớp yoga học mấy giờ",
+      "expect": "Lịch lớp nhóm yoga zumba như thế nào?",
+      "latency_s": 4.37,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "Lớp yoga học mấy giờ?"
+        },
+        {
+          "tool_query": "lịch lớp yoga",
+          "found": true
+        },
+        {
+          "assistant": "",
+          "interrupted": false
+        },
+        {
+          "assistant": "Lớp yoga có vào lúc 6 giờ sáng và 6 giờ tối các ngày thứ Hai, thứ Tư, thứ Sáu. Bạn tham gia miễn phí nếu là hội viên nhé.",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "làm sao giữ chỗ trước cho lớp zumba",
+      "expect": "Đặt chỗ giữ chỗ trước lớp nhóm bằng cách nào?",
+      "latency_s": 4.4,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "Làm sao giữ chỗ trước cho lớp zumba?"
+        },
+        {
+          "tool_query": "đặt chỗ lớp zumba",
+          "found": true
+        },
+        {
+          "assistant": "",
+          "interrupted": false
+        },
+        {
+          "assistant": "Bạn đặt chỗ trên ứng dụng FitLife trước giờ học ít nhất hai tiếng để giữ chỗ lớp zumba nhé. Mỗi lớp tối đa 20 người.",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "tạm dừng gói tập vì đi công tác",
+      "expect": "Bảo lưu tạm dừng gói tập được không?",
+      "latency_s": 4.22,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "Tạm dừng vởi tập vì đi công tác."
+        },
+        {
+          "tool_query": "tạm dừng hội viên do đi công tác",
+          "found": true
+        },
+        {
+          "assistant": "",
+          "interrupted": false
+        },
+        {
+          "assistant": "Xin lỗi, mình chưa có thông tin về tạm dừng hội viên do đi công tác. Bạn muốn mình hỏi thêm hay hỗ trợ gì khác không?",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "sang tên gói tập cho bạn mình",
+      "expect": "Chuyển nhượng sang tên gói tập cho người khác được không?",
+      "latency_s": 4.61,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "Sang tên gói tập cho bạn mình."
+        },
+        {
+          "tool_query": "sang tên gói tập",
+          "found": true
+        },
+        {
+          "assistant": "",
+          "interrupted": false
+        },
+        {
+          "assistant": "Bạn có thể sang tên gói tập cho bạn với phí 200 nghìn đồng. Người nhận và người chuyển phải cùng đến quầy lễ tân làm thủ tục nhé.",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "không tập nữa thì có hoàn tiền không",
+      "expect": "Hủy gói tập có được hoàn tiền không?",
+      "latency_s": 4.53,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "Không tập nữa thì có hoàn tiền không?"
+        },
+        {
+          "tool_query": "hủy gói tập hoàn tiền",
+          "found": true
+        },
+        {
+          "assistant": "",
+          "interrupted": false
+        },
+        {
+          "assistant": "Gói tập đã kích hoạt thì không được hoàn tiền, bạn có thể bảo lưu hoặc chuyển nhượng gói tập nhé.",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "mình quên mang thẻ hội viên rồi",
+      "expect": "Quên thẻ hội viên thì vào tập thế nào?",
+      "latency_s": 2.98,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "Mình quên mang thẻ hội viên rồi."
+        },
+        {
+          "assistant": "Bạn chỉ cần đọc số điện thoại đăng ký cho lễ tân và xác nhận khuôn mặt trên máy nhận diện là được vào tập nhé.",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "phòng tắm có nước nóng không",
+      "expect": "Tủ đồ và phòng tắm sử dụng ra sao?",
+      "latency_s": 5.37,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "Phòng tắm có nước nóng không?"
+        },
+        {
+          "tool_query": "phòng tắm có nước nóng không",
+          "found": true
+        },
+        {
+          "assistant": "",
+          "interrupted": false
+        },
+        {
+          "assistant": "Phòng tắm có nước nóng, dầu gội và sữa tắm miễn phí cho bạn sử dụng nhé.",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "gửi xe máy ở đâu",
+      "expect": "Phòng tập có chỗ gửi xe không?",
+      "latency_s": 4.18,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "Gửi xe máy ở đâu?"
+        },
+        {
+          "tool_query": "gửi xe máy",
+          "found": true
+        },
+        {
+          "assistant": "",
+          "interrupted": false
+        },
+        {
+          "assistant": "Phòng tập có bãi gửi xe máy miễn phí cho hội viên ở tầng hầm bạn nhé.",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "đi tập nên mang theo đồ gì",
+      "expect": "Đi tập cần mang theo gì?",
+      "latency_s": 3.31,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "ດີຕັບເນັນມັງແທ່ວດູຊີ."
+        },
+        {
+          "assistant": "Bạn vui lòng hỏi lại bằng tiếng Việt hoặc tiếng Anh để mình hỗ trợ tốt hơn nhé.",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "con mình 12 tuổi vào tập được không",
+      "expect": "Có được dẫn trẻ em vào phòng tập không?",
+      "latency_s": 6.35,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "Con mình 12 tuổi, vào tập được không?"
+        },
+        {
+          "tool_query": "độ tuổi tập luyện",
+          "found": false
+        },
+        {
+          "assistant": "",
+          "interrupted": false
+        },
+        {
+          "assistant": "Xin lỗi, mình chưa có thông tin này trong tài liệu. Bạn có thể hỏi chủ đề khác trong phòng tập nhé.",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "cho xin số hotline của gym",
+      "expect": "Số điện thoại hotline tổng đài phòng tập là số nào?",
+      "latency_s": 5.28,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "ขอสินสอฮอตไลน์ของจิม"
+        },
+        {
+          "assistant": "Bạn vui lòng hỏi lại bằng tiếng Việt hoặc tiếng Anh để mình hỗ trợ nhé.",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "giá vàng hôm nay bao nhiêu",
+      "expect": null,
+      "latency_s": 3.16,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "Giá vàng hôm nay bao nhiêu?"
+        },
+        {
+          "assistant": "Xin lỗi, mình chưa có thông tin này trong tài liệu. Bạn có thể hỏi về các dịch vụ hoặc lịch tập tại phòng tập nhé.",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "thời tiết Hà Nội ngày mai thế nào",
+      "expect": null,
+      "latency_s": 3.25,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "Thời tiết Hà Nội ngày mai thế nào?"
+        },
+        {
+          "assistant": "Xin lỗi, mình chưa có thông tin này trong tài liệu. Bạn có thể hỏi về các dịch vụ hoặc lịch tập tại phòng tập nhé.",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "ăn gì để tăng cơ nhanh",
+      "expect": null,
+      "latency_s": 4.36,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "Ăn gì để tăng cơ nhanh?"
+        },
+        {
+          "tool_query": "ăn gì để tăng cơ nhanh",
+          "found": false
+        },
+        {
+          "assistant": "",
+          "interrupted": false
+        },
+        {
+          "assistant": "Xin lỗi, mình chưa có thông tin này trong tài liệu. Bạn có thể hỏi về dịch vụ hoặc lịch tập tại phòng tập nhé.",
+          "interrupted": false
+        }
+      ]
+    },
+    {
+      "question": "kết quả bóng đá tối qua",
+      "expect": null,
+      "latency_s": 2.96,
+      "cut_off": false,
+      "turns": [
+        {
+          "user": "Kết quả bóng đá tối qua."
+        },
+        {
+          "assistant": "Xin lỗi, mình chưa có thông tin này trong tài liệu. Bạn có thể hỏi về các dịch vụ hoặc lịch tập tại phòng tập nhé.",
+          "interrupted": false
+        }
+      ]
+    }
+  ]
+}
